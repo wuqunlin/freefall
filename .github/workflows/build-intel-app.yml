@@ -1,4 +1,4 @@
-name: Build Intel Freefall.app
+name: Build Intel Freefall.app (中文界面版)
 
 on:
   push:
@@ -47,5 +47,5 @@ jobs:
           ls -lh Freefall-intel.zip
           gh release delete intel-v0.2.0 --yes --cleanup-tag || true
           gh release create intel-v0.2.0 Freefall-intel.zip \
-            --title "Freefall Intel 版 (macOS 14+)" \
+            --title "Freefall Intel 中文界面版 (macOS 14+)" \
             --notes "Intel 芯片专用构建（x86_64），macOS 14 及以上。ad-hoc 签名，首次打开请右键点 Freefall.app → 打开。需配合本地已装好的 Python 大脑使用（~/freefall）。官方 DMG 仅支持 Apple Silicon，此为云端 Intel 编译版。"
