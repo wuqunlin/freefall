@@ -159,13 +159,13 @@ public struct LocalSpeechModel: Equatable, Sendable, Identifiable {
 
     public static let all: [LocalSpeechModel] = [
         .init(id: "parakeet:v3", name: "Parakeet v3", size: "670 MB",
-              note: "Recommended. Accurate and quick, 25 European languages."),
+              note: "推荐。准确且快速，支持 25 种欧洲语言。"),
         .init(id: "canary:180m-flash", name: "Canary 180M Flash", size: "580 MB",
-              note: "Fastest, but misses more words. English, French, German or Spanish. Uses your Mac's language by default."),
+              note: "最快，但漏词更多。支持英语、法语、德语或西班牙语。默认使用你 Mac 的语言。"),
         .init(id: "whisper:small", name: "Whisper Small", size: "250 MB",
-              note: "Smallest, 99 languages. About 2 s a sentence on an Intel Mac; weak on single words."),
+              note: "最小，支持 99 种语言。在 Intel Mac 上一句话约 2 秒；单个词识别较弱。"),
         .init(id: "whisper:turbo", name: "Whisper Turbo", size: "1.1 GB",
-              note: "Accurate, 99 languages. Slow without a recent Mac: about 10 s a sentence on Intel. Uses up to 4 GB of memory."),
+              note: "准确，支持 99 种语言。没有较新的 Mac 会比较慢：在 Intel 上一句话约 10 秒。最多使用 4 GB 内存。"),
     ]
 
     /// The saved choice, or nil (cloud) when it names no model here.
@@ -194,7 +194,7 @@ public enum SpeechModelState: Equatable, Sendable {
         case "progress":
             guard parts.count == 2, let p = Double(parts[1]) else { return nil }
             self = .downloading(min(1, max(0, p)))
-        case "error": self = .failed(parts.count == 2 ? parts[1] : "The speech model could not be installed.")
+        case "error": self = .failed(parts.count == 2 ? parts[1] : "语音模型无法安装。")
         default: return nil
         }
     }
@@ -207,7 +207,7 @@ public enum SpeechModelState: Equatable, Sendable {
         for line in output.reversed() where line.hasPrefix("error ") {
             if case .failed(let why)? = SpeechModelState(line: line), !why.isEmpty { return why }
         }
-        return "The speech model could not be removed."
+        return "语音模型无法移除。"
     }
 }
 
